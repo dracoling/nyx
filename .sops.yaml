@@ -1,0 +1,7 @@
+keys:
+  - &primary age159eyh22guqj5ung7gw4j8fm0vff4hmqr9xdujnsc3rnrnef27qhqshps6j
+creation_rules:
+  - path_regex: secrets/secrets.yaml$
+    key_groups:
+      - age:
+          - *primary
