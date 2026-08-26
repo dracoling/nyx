@@ -13,11 +13,12 @@
     };
   };
  
-  outputs = inputs@{ nixpkgs, home-manager, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, sops-nix , ... }: {
     nixosConfigurations.kolache = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
+
+        sops-nix.nixosModules.sops
 
         home-manager.nixosModules.home-manager {
           home-manager.useGlobalPkgs = true;

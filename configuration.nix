@@ -8,13 +8,13 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      inputs.sops-nix.nixosmodules.sops
     ];
   
   sops.defaultSopsFile = ./secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
 
   sops.age.keyFile = "/home/draco/.config/sops/age/keys.txt";
+  sops.secrets."myservice/my_subdir/my_secret" = {};
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;

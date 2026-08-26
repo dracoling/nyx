@@ -38,6 +38,7 @@
     usbutils
 
     teams-for-linux
+    sops
   ];
 
   programs.git = {
